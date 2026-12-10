@@ -190,8 +190,10 @@ export function ZoneLocationPicker({
   const cityId = watch("cityId");
   const rawLat = watch("lat");
   const rawLng = watch("lng");
-  const lat = rawLat === "" || rawLat == null ? null : Number(rawLat);
-  const lng = rawLng === "" || rawLng == null ? null : Number(rawLng);
+  const parsedLat = rawLat === "" || rawLat == null ? null : Number(rawLat);
+  const parsedLng = rawLng === "" || rawLng == null ? null : Number(rawLng);
+  const lat = parsedLat != null && Number.isFinite(parsedLat) ? parsedLat : null;
+  const lng = parsedLng != null && Number.isFinite(parsedLng) ? parsedLng : null;
   const locationField = locationMode === "franchise" ? "address" : "locationLabel";
   const locationLabel = watch(locationField);
 
@@ -391,13 +393,33 @@ export function ZoneLocationPicker({
       return;
     }
 
+    // Keep the text value while the user is typing (for example "29." or
+    // "-"), otherwise converting every keystroke to a number makes decimal
+    // coordinates difficult to enter in a controlled input.
+    if (!/^-?(?:\d+)?(?:\.\d*)?$/.test(rawValue)) return;
     const value = Number(rawValue);
     const limit = field === "lat" ? 90 : 180;
-    if (Number.isFinite(value) && value >= -limit && value <= limit) {
-      writeCoordinate(field, value);
-      writeLocation("");
-      setQuery("");
-    }
+    if (Number.isFinite(value) && (value < -limit || value > limit)) return;
+    setValue(field, rawValue as never, {
+      shouldDirty: true,
+      shouldValidate: true,
+    });
+    writeLocation("");
+    setQuery("");
+  };
+
+  const syncAddressFromCoordinates = () => {
+    if (lat == null || lng == null) return;
+    const requestId = ++reverseGeocodeRequestId.current;
+    setIsReverseGeocoding(true);
+    reverseGeocode(lat, lng, locationMode === "franchise").then((label) => {
+      if (requestId !== reverseGeocodeRequestId.current) return;
+      setIsReverseGeocoding(false);
+      if (label) {
+        setQuery(label);
+        writeLocation(label);
+      }
+    });
   };
 
   const hasLocation = lat != null && lng != null;
@@ -509,33 +531,33 @@ export function ZoneLocationPicker({
         <label className="space-y-1.5 text-xs font-medium text-muted-foreground">
           Latitude <span className="text-destructive">*</span>
           <Input
-            type="number"
+            type="text"
             inputMode="decimal"
-            step="any"
-            min="-90"
-            max="90"
             required
-            value={lat ?? ""}
+            value={rawLat ?? ""}
             onChange={(event) => updateCoordinate("lat", event.target.value)}
+            onBlur={syncAddressFromCoordinates}
             placeholder="e.g. 29.1492"
             className="h-10 rounded-xl bg-background font-mono text-sm text-foreground"
-            aria-label="Zone latitude"
+            aria-label={
+              locationMode === "franchise" ? "Store latitude" : "Zone latitude"
+            }
           />
         </label>
         <label className="space-y-1.5 text-xs font-medium text-muted-foreground">
           Longitude <span className="text-destructive">*</span>
           <Input
-            type="number"
+            type="text"
             inputMode="decimal"
-            step="any"
-            min="-180"
-            max="180"
             required
-            value={lng ?? ""}
+            value={rawLng ?? ""}
             onChange={(event) => updateCoordinate("lng", event.target.value)}
+            onBlur={syncAddressFromCoordinates}
             placeholder="e.g. 75.7217"
             className="h-10 rounded-xl bg-background font-mono text-sm text-foreground"
-            aria-label="Zone longitude"
+            aria-label={
+              locationMode === "franchise" ? "Store longitude" : "Zone longitude"
+            }
           />
         </label>
       </div>
