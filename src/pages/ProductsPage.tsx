@@ -29,7 +29,7 @@ import { Copy, FileSpreadsheet, ImageIcon, Info, Package, Pencil, Plus, Trash2, 
 import { useEffect, useState } from "react";
 import { Controller, FormProvider, useForm } from "react-hook-form";
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:9020";
+const API_BASE = import.meta.env.VITE_API_BASE_URL || "https://api.bikanerbakeryy.com";
 
 export function ProductsPage() {
   const {

@@ -2,6 +2,7 @@ import { FranchiseStockRequestsPage } from "@/pages/FranchiseStockRequestsPage";
 import { AlertContainer } from "@/components/AlertContainer";
 import { MainLayout } from "@/layouts/MainLayout";
 import { BannersPage } from "@/pages/BannersPage";
+import { PackagingManagementPage } from "@/pages/PackagingManagementPage";
 import { BulkOrdersPage } from "@/pages/BulkOrdersPage";
 import { CategoriesPage } from "@/pages/CategoriesPage";
 import { CitiesPage } from "@/pages/CitiesPage";
@@ -107,6 +108,12 @@ const productsRoute = createRoute({
   getParentRoute: () => protectedRoute,
   path: "/products",
   component: ProductsPage,
+});
+
+const packagingRoute = createRoute({
+  getParentRoute: () => protectedRoute,
+  path: "/packaging",
+  component: PackagingManagementPage,
 });
 
 const bannersRoute = createRoute({
@@ -221,6 +228,7 @@ const routeTree = rootRoute.addChildren([
       citiesRoute,
       zonesRoute,
       productsRoute,
+      packagingRoute,
       bannersRoute,
       ordersRoute,
       normalOrdersRoute,

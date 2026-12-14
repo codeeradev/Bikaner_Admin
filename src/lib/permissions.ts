@@ -12,6 +12,7 @@ export type PermissionModule =
   | "dashboard"
   | "categories"
   | "products"
+  | "boxes"
   | "zones"
   | "cities"
   | "orders"
@@ -48,6 +49,12 @@ export const PERMISSIONS = {
   PRODUCTS_CREATE: "products:create",
   PRODUCTS_EDIT: "products:edit",
   PRODUCTS_DELETE: "products:delete",
+
+  // Packaging boxes
+  BOXES_VIEW: "boxes:view",
+  BOXES_CREATE: "boxes:create",
+  BOXES_EDIT: "boxes:edit",
+  BOXES_DELETE: "boxes:delete",
 
   // Zones
   ZONES_VIEW: "zones:view",
@@ -142,6 +149,7 @@ export const MODULE_LABELS: Record<PermissionModule, string> = {
   dashboard: "Dashboard",
   categories: "Categories",
   products: "Products",
+  boxes: "Packaging Management",
   zones: "Zones",
   cities: "Cities",
   orders: "Orders",

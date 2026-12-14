@@ -1,7 +1,7 @@
 // Base URL for API - Update this with your actual backend URL
 const BASE_URL = 
-// "http://localhost:9020";
-"https://api.bikanerbakeryy.com";
+"http://localhost:9020";
+// "https://api.bikanerbakeryy.com";
 
 export const ENDPOINTS = {
   GET_FRANCHISE_STOCK_REQUESTS: `${BASE_URL}/franchise-stock-requests`,
@@ -37,6 +37,12 @@ export const ENDPOINTS = {
   CREATE_CATEGORY: `${BASE_URL}/categories`,
   UPDATE_CATEGORY: (id: string) => `${BASE_URL}/categories/${id}`,
   DELETE_CATEGORY: (id: string) => `${BASE_URL}/categories/${id}`,
+
+  // Standalone packaging boxes and their size/weight variants
+  GET_BOXES: `${BASE_URL}/boxes`,
+  CREATE_BOX: `${BASE_URL}/boxes`,
+  UPDATE_BOX: (id: string) => `${BASE_URL}/boxes/${encodeURIComponent(id)}`,
+  DELETE_BOX: (id: string) => `${BASE_URL}/boxes/${encodeURIComponent(id)}`,
 
   // Products
   GET_PRODUCTS: `${BASE_URL}/products`,
@@ -165,4 +171,3 @@ export const ENDPOINTS = {
     `${BASE_URL}/admin-notifications/${id}/read`,
   DELETE_NOTIFICATION: (id: string) => `${BASE_URL}/admin-notifications/${id}`,
 } as const;
-

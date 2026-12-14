@@ -1,5 +1,6 @@
 export * from "./authService";
 export * from "./categoryService";
+export * from "./boxService";
 export * from "./cityService";
 export * from "./staffService";
 export * from "./zoneService";

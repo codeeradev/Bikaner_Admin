@@ -61,6 +61,12 @@ const menuItems: MenuItem[] = [
         permission: PERMISSIONS.PRODUCTS_VIEW,
       },
       {
+        label: "Packaging Management",
+        icon: Package,
+        href: "/packaging",
+        permission: PERMISSIONS.BOXES_VIEW,
+      },
+      {
         label: "Banners",
         icon: ImageIcon,
         href: "/banners",

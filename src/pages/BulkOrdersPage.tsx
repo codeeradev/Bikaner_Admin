@@ -21,7 +21,7 @@ import { Eye, PhoneCall } from "lucide-react";
 import { motion } from "motion/react";
 import { useCallback, useEffect, useState } from "react";
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:9020";
+const API_BASE = import.meta.env.VITE_API_BASE_URL || "https://api.bikanerbakeryy.com";
 
 export function BulkOrdersPage() {
   const [requests, setRequests] = useState<BulkOrderRequest[]>([]);
